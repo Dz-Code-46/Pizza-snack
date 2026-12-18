@@ -1,0 +1,114 @@
+<style>
+  body {
+    background: linear-gradient(135deg, #121212 0%, #121212 45%, #9C2A1F 100%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+  h1, h2 { color: #ff6b5a; }
+  ul { list-style: none; padding: 0; }
+  li {
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 10px auto;
+    padding: 12px;
+    max-width: 260px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+  table { margin: 0 auto; font-size: 20px; border-collapse: collapse; }
+  td { padding: 10px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+  input, button { font-size: 18px; padding: 10px; border-radius: 8px; border: none; }
+  button { background-color: #B22222; color: white; }
+  .call-btn {
+    display: inline-block;
+    background-color: #B22222;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .call-btn:hover { background-color: #ff6b5a; }
+  img {
+  max-width: 100%;
+  border-radius: 40px;
+  margin:400px400;
+  }@media (min-width: 768px) {
+  body {
+    padding: 40px 120px;
+  }
+  h1 {
+    font-size: 56px;
+  }
+  img {
+    width:100%;
+    max-width: 600px;
+  }
+}
+  input, button {
+  margin: 5px;
+}
+</style>
+
+<h1>Pizza Snack</h1>
+<img src="https://picsum.photos/600/300" alt="Pizza Snack shop">
+<p>Crispy dough, melted cheese from the first bite, and freshly prepared snack sandwiches at the time of order. In Pizza Snack, every bite makes your day.</p>
+
+<h2>Our Services</h2>
+<ul>
+  <li>Fresh &amp; Fast</li>
+  <li>Takeaway</li>
+  <li>Combo</li>
+</ul>
+
+<h2>Menu</h2>
+<table>
+  <tr><td>Pizza Margherita</td><td>300 DA</td></tr>
+  <tr><td>Snack Sandwich</td><td>400 DA</td></tr>
+  <tr><td>BBQ Chicken</td><td>500 DA</td></tr>
+  <tr><td>Combo</td><td>900 DA</td></tr>
+</table>
+<h2>Opening Hours</h2>
+<p>Every day: 12:00 - 23:00</p>
+<h2>Total Price</h2>
+<input id="qty" type="number" value="1" min="1">
+<button id="totalBtn">Calculate</button>
+<p id="total"></p>
+<script>
+document.getElementById("totalBtn").onclick = function () {
+    const price = 300;
+    const qty = Number(document.getElementById("qty").value);
+    const out = document.getElementById("total");
+
+    if (qty < 1) {
+      out.textContent = "Please enter a quantity of 1 or more.";
+    } else {
+      out.textContent = qty + " x Pizza Margherita = " + (price * qty) + " DA";
+    }
+  };
+</script>
+<h2>Order</h2>
+<input id="nameInput" placeholder="Your name">
+<button id="orderBtn">Order Pizza</button>
+<p id="message"></p>
+<h2>Contact us</h2>
+<a class="call-btn" href="tel:+213550000000">Call Now</a>
+
+<script>
+  document.getElementById("orderBtn").onclick = function () {
+    const name = document.getElementById("nameInput").value.trim();
+    const msg = document.getElementById("message");
+
+    if (name === "") {
+      msg.textContent = "Please enter your name first.";
+      msg.style.color = "red";
+    } else {
+      msg.textContent = "Thank you, " + name + "! Your order is on its way.";
+      msg.style.color = "lightgreen";
+    }
+  };
+</script>
